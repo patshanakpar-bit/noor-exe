@@ -111,7 +111,7 @@ class NoorAnalysisEngine:
         صياغة نص الإشعار المباشر لشاشة القفل (Push Banner) المعتمد لتطبيق نور
         """
         banner_text = (
-            f"🎯 إشارة شراء: {data['symbol']} بسعر {data['current_price']} ج.م
+           f"🎯 إشارة شراء: {data['symbol']} بسعر {data['current_price']} ج.م"
 "
             f"📥 الدفعة الأولى: 20% من السيولة (صالحة {STRATEGY_CONFIG['execution_window_min']} دقيقة)
 "
