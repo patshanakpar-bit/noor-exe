@@ -20,11 +20,18 @@ jobs:
       - name: Install Dependencies
         run: |
           python -m pip install --upgrade pip setuptools
-          pip install pyinstaller kivy requests
+          pip install pyinstaller requests
+          pip install "kivy[base]" kivy_deps.sdl2 kivy_deps.glew
 
       - name: Build EXE with PyInstaller
+        env:
+          KIVY_NO_ARGS: '1'
+          KIVY_NO_CONSOLE: '1'
+          KIVY_NO_FILELOG: '1'
+          KIVY_HEADLESS: '1'
+          KIVY_GL_BACKEND: 'angle_gl'
         run: |
-          pyinstaller --noconfirm --clean --onefile --noconsole --name "NoorEGX" noor_egx_app.py
+          pyinstaller --noconfirm --clean --onefile --noconsole --collect-all kivy --name "NoorEGX" noor_egx_app.py
 
       - name: Upload EXE Artifact
         uses: actions/upload-artifact@v4
