@@ -6,6 +6,7 @@ on:
 jobs:
   build:
     runs-on: windows-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout Code
@@ -18,12 +19,12 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          python -m pip install --upgrade pip
+          python -m pip install --upgrade pip setuptools
           pip install pyinstaller kivy requests
 
       - name: Build EXE with PyInstaller
         run: |
-          pyinstaller --onefile --noconsole --name "NoorEGX" noor_egx_app.py
+          pyinstaller --noconfirm --clean --onefile --noconsole --name "NoorEGX" noor_egx_app.py
 
       - name: Upload EXE Artifact
         uses: actions/upload-artifact@v4
